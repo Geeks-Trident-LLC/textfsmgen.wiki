@@ -8,7 +8,8 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 
 ## 🔎 Explore
 
-- **What Is TextFSMGen**  
+- **Understanding TextFSMGen**  
+- **The Motivation Behind TextFSMGen**
 - **[Comparing TextFSM and TextFSMGen](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Comparing-TextFSM-and-TextFSMGen)**
 
 ---

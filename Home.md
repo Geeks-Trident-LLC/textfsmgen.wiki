@@ -4,6 +4,12 @@ The **TextFSM Generator** is a Python library that streamlines and standardizes 
 
 By removing the friction of manual template authoring, TextFSM Generator empowers developers, testers, engineers, QA professionals, and other collaborators to work with greater speed and consistency. It enhances team productivity, improves template quality, and supports more efficient development and testing workflows.
 
+---
+
+## 🔎 Explore
+
+- **What Is TextFSMGen**  
+- **[Comparing TextFSM and TextFSMGen](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Comparing-TextFSM-and-TextFSMGen)**
 
 ---
 

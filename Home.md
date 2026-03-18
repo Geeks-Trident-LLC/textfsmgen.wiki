@@ -4,11 +4,6 @@ The **TextFSM Generator** is a Python library that streamlines and standardizes 
 
 By removing the friction of manual template authoring, TextFSM Generator empowers developers, testers, engineers, QA professionals, and other collaborators to work with greater speed and consistency. It enhances team productivity, improves template quality, and supports more efficient development and testing workflows.
 
----
-
-## ❓ FAQ
-
-- **[Frequently Asked Questions](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/FAQ)**
 
 ---
 
@@ -56,6 +51,12 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 - **Azure Deployment** - App Service or container‑based workflows.
 
 - **GCP Deployment** - Cloud Run, App Engine, or Compute Engine options.
+
+---
+
+## ❓ FAQ
+
+- **[Frequently Asked Questions](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/FAQ)**
 
 
 

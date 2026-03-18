@@ -9,7 +9,7 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 ## 🚀 Basic Usage
 
 - **Using TextFSMGen via Console (CLI)**  
-  Step-by-step guide to creating a user snippet and generating a TextFSM template directly from the command line.
+  Step‑by‑step workflow for creating a user snippet, generating a TextFSM template from that snippet, running verification, and producing pytest, unittest, or standalone Python test scripts.
 
 - **Using TextFSMGen via GUI**  
   Learn how to launch the graphical interface, load input files, build a user snippet, and generate a TextFSM template.  

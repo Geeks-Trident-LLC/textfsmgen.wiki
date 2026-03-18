@@ -6,6 +6,12 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 
 ---
 
+## ❓ FAQ
+
+- **[Frequently Asked Questions](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/FAQ)**
+
+---
+
 ## 🚀 Basic Usage
 
 - **Using TextFSMGen via Console (CLI)**  
@@ -51,9 +57,5 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 
 - **GCP Deployment** - Cloud Run, App Engine, or Compute Engine options.
 
----
 
-## ❓ FAQ
-
-- **Frequently Asked Questions**
 

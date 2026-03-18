@@ -1,0 +1,59 @@
+## ✨ Introduction
+
+The **TextFSM Generator** is a Python library that streamlines and standardizes the creation of TextFSM templates. Instead of hand‑crafting complex parsing rules, developers can generate templates automatically from clear, English‑readable snippets. The workflow feels similar to writing AI‑style prompts—intuitive, reusable, and easy to share across teams.
+
+By removing the friction of manual template authoring, TextFSM Generator empowers developers, testers, engineers, QA professionals, and other collaborators to work with greater speed and consistency. It enhances team productivity, improves template quality, and supports more efficient development and testing workflows.
+
+---
+
+## 🚀 Basic Usage
+
+- **Using TextFSMGen via Console (CLI)**  
+  Step-by-step guide to creating a user snippet and generating a TextFSM template directly from the command line.
+
+- **Using TextFSMGen via GUI**  
+  Learn how to launch the graphical interface, load input files, build a user snippet, and generate a TextFSM template.  
+  Also covers creating test scripts, including **pytest**, **unittest**, and standalone Python test scripts.
+
+---
+
+## 🛠️ Programming
+
+- **Understanding TextFSMGen**  
+  Architecture, design goals, and how the TemplateBuilder, CategoryTemplateBuilder, and TabularTemplateBuilder work.
+
+- **Implementing Architecture**  
+  Code examples and best practices for extending or embedding TextFSMGen.
+
+---
+
+## 📘 Use Cases
+
+
+---
+
+## 🐳 Containerization
+
+- **TextFSMGen Docker Setup Guide**  
+  A streamlined quick‑start for running and testing TextFSMGen in a local container.
+
+---
+
+## 🌐 Web‑TextFSMGen
+
+- **Local Machine Deployment** - Run the web version for personal or team use.
+
+- **PythonAnywhere Deployment** - Lightweight hosting for demos or small teams.
+
+- **AWS Deployment** - EC2, Elastic Beanstalk, or container‑based hosting.
+
+- **Azure Deployment** - App Service or container‑based workflows.
+
+- **GCP Deployment** - Cloud Run, App Engine, or Compute Engine options.
+
+---
+
+## ❓ FAQ
+
+- **Frequently Asked Questions**
+

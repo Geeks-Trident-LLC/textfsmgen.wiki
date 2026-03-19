@@ -2,7 +2,7 @@ TextFSM Generator supports **two primary workflows** for generating TextFSM temp
 
 ---
 
-### Free‑Form Workflow
+## Free‑Form Workflow
 
 The **Free‑Form workflow** is fully manual and gives users complete control.  
 It is ideal when the user already understands the data and wants to craft a snippet from scratch.
@@ -28,7 +28,7 @@ In this workflow, the users:
 
 ---
 
-### Semi‑Structured Workflow
+## Semi‑Structured Workflow
 
 The **Semi‑Structured workflow** is more guided.  
 Users start by identifying the type of semi‑structured data they have:
@@ -67,4 +67,11 @@ TextFSM Generator then:
 ```
 
 ---
+
+## Walk-Through Process
+- Free-Form Data
+- Semi-Structured Data - Category Format
+- Semi-Structured Data - Tabular Format
+ 
+
 

@@ -10,6 +10,11 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 
 - **[High-Level Overview](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/High%E2%80%90Level-Overview)**  
 - **The Motivation Behind TextFSMGen**
+- **Walk-Through Demo**
+  + Free-Form - IOS `show clock` Output
+  + Category-Form - Window `nslookup` output
+  + Tabular-Form - Linux `ls` output
+  + Tabular-Form - Powershell `ls` output
 - **[Comparing TextFSM and TextFSMGen](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Comparing-TextFSM-and-TextFSMGen)**
 
 ---

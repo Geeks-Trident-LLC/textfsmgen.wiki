@@ -9,18 +9,23 @@ TextFSM Generator supports **two primary workflows** for generating TextFSM temp
 The **Free‑Form workflow** is fully manual and gives users complete control.  
 It is ideal when the user already understands the data and wants to craft a snippet from scratch.
 
-In this workflow, the user:
+In this workflow, the users:
 
-- analyzes the raw text  
-- organizes the expected output  
-- manually edits and refines the snippet  
-- iterates until the generated template matches the expected result  
+- Analyze the raw text to understand its structure and the fields that need to be extracted.
+- Apply field keywords (e.g., `word(...)`, `digits(...)`, `number(...)`) to mark the sub‑sections of text that should become extractable values.
+- Iteratively refine the snippet until the generated template consistently produces the expected output.
 
 ```
-+-----------+   manually    +---------+   refine until    +-----------+   generate    +----------+
-| Free-Form |  --------->   | Snippet |  <------------->  |  TextFSM  |  ---------->  | TextFSM  |
-|  Input    |     edit      +---------+      match        | Generator |               | Template |
-+-----------+                                             +-----------+               +----------+
++-----------+   manually  +---------+  refine until   +-----------+
+| Free-Form |  -------->  | Snippet |  <----------->  |  TextFSM  |
+|  Input    |     edit    +---------+      match      | Generator |
++-----------+                                         +-----------+
+                                                            |
+                                                   generate |
+                                                            V
+                                                 +------------------+
+                                                 | TextTSM Template |
+                                                 +------------------+
 ```
 
 ---
@@ -35,22 +40,32 @@ Users start by identifying the type of semi‑structured data they have:
 
 TextFSM Generator then:
 
-1. Analyzes the structure  
-2. Automatically produces a **generic snippet**  
-3. Allows the user to tweak and iterate until the snippet matches all expected outcomes  
-4. Generates the final TextFSM template  
+1. **Identifies the input format**  
+   Determines whether the raw text belongs to a **Category Format** or **Tabular Format**.
+
+2. **Configures the required parameters**  
+   - **Category Format:** specify the key–value separator (e.g., colon, equals sign) and the expected number of pairs.  
+   - **Tabular Format:** specify the total number of columns; depending on the table style, additional parameters guide how the engine performs translation.
+
+3. **Translates and generates the snippet**  
+   - **First Pass:** converts the raw text into a **generic snippet** based on the detected structure.  
+   - **Second Pass:** the user refines and iterates on the snippet until it matches all expected outcomes.
+
+4. **Generates the final TextFSM template**  
+   Produces a fully structured, ready‑to‑use TextFSM template based on the refined snippet.
 
 ```
-+-----------------+        +----------------------+    refine until    +---------+
-| Semi-Structured | -----> |  TextFSM Generator   |  <---------------> | Snippet |
-|     Input       |        |  Generate => Snippet |       match        +---------+
-+-----------------+        +----------------------+ 
-                                           |
-                                           |      generate
-                                           v
-                                   +----------------------+
-                                   |   TextFSM Template   |
-                                   +----------------------+
++-----------------+        +----------------------+    
+| Semi-Structured |        | TextFSM Generator    |  refine until  +---------+
+|     Input       | -----> +----------------------+ <------------> | Snippet |
++-----------------+        | Translate => Snippet |     match      +---------+
+                           +----------------------+ 
+                                      |
+                                      | generate
+                                      v
+                             +------------------+
+                             | TextFSM Template |
+                             +------------------+
 ```
 
 ---

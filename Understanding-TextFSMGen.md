@@ -40,10 +40,10 @@ Users start by identifying the type of semi‑structured data they have:
 
 TextFSM Generator then:
 
-1. **Identifies the input format**  
+1. **Users need to identify the input format**  
    Determines whether the raw text belongs to a **Category Format** or **Tabular Format**.
 
-2. **Configures the required parameters**  
+2. **Users need to configures the required parameters**  
    - **Category Format:** specify the key–value separator (e.g., colon, equals sign) and the expected number of pairs.  
    - **Tabular Format:** specify the total number of columns; depending on the table style, additional parameters guide how the engine performs translation.
 

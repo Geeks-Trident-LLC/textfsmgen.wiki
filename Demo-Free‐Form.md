@@ -129,7 +129,7 @@ textfsmgen --options-file=dummy-options.yaml
 
 ---
 
-## Method 3: GUI
+### Method 3: GUI
 
 1. Launch the application using one of the following:
    - `python -m textfsmgen --gui`

@@ -105,7 +105,18 @@ if builder:
 
 ---
 
-### Method 2: CLI
+### Method 2: GUI
+
+1. Launch the application using one of the following:
+   - `python -m textfsmgen --gui`
+   - `textfsmgen --gui`
+   - `textfsm-app`
+2. Load the snippet into the **user-data** window.
+3. Click the **Build** button.
+
+---
+
+### Method 3: CLI
 
 #### Using `--user-data` flag
 
@@ -126,17 +137,6 @@ Then run:
 ```bash
 textfsmgen --options-file=dummy-options.yaml
 ```
-
----
-
-### Method 3: GUI
-
-1. Launch the application using one of the following:
-   - `python -m textfsmgen --gui`
-   - `textfsmgen --gui`
-   - `textfsm-app`
-2. Load the snippet into the **user-data** window.
-3. Click the **Build** button.
 
 ---
 

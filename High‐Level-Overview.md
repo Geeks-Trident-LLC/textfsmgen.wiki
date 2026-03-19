@@ -66,12 +66,6 @@ TextFSM Generator then:
                              +------------------+
 ```
 
----
-
-## Walk-Through Process
-- ### Free-Form Data
-- ### Category Format
-- ### Tabular Format
  
 
 

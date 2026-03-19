@@ -70,8 +70,8 @@ TextFSM Generator then:
 
 ## Walk-Through Process
 - ### Free-Form Data
-- ### Semi-Structured Data - Category Format
-- ### Semi-Structured Data - Tabular Format
+- ### Category Format
+- ### Tabular Format
  
 
 

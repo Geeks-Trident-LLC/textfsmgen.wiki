@@ -1,5 +1,3 @@
-## High‑Level Overview
-
 TextFSM Generator supports **two primary workflows** for generating TextFSM templates. Each workflow serves a different type of input and user experience.
 
 ---

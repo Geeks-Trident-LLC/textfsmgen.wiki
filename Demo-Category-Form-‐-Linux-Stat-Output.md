@@ -183,7 +183,7 @@ Here’s a clearer, more structured, and more technically accurate version of yo
 
 ---
 
-### Case 1: File Permission
+#### Case 1: File Permission
 
 ```
 Raw Data ==========> Access: (0664/-rw-rw-r--)
@@ -222,7 +222,7 @@ This version separates the octal and symbolic components, making the extracted v
 
 ---
 
-### Case 2: UID
+#### Case 2: UID
 
 ```
 Raw Data ==========> Uid: ( 1000/vboxuser)
@@ -260,4 +260,46 @@ This version separates the numeric UID and the username into distinct variables,
 
 ---
 
+#### Case 3: GID
+This is a similar structure of UID case, therefore, a refined snippet for this field could be:
+
+```
+Gid: (optional_spaces()digits(var_gid)/word(var_group_name))
+```
+
+---
+
+### Case 4: IO Block
+
+```
+Raw Data ==========> IO Block: 4096   regular file
+Snippet ===========> IO Block: mixed_word_group(var_io_block)
+Parsed Result =====> 'io_block': '4096   regular file',
+```
+
+The **IO Block** field follows a consistent structure:
+
+```
+IO Block: <io_block>   <file_type>
+```
+
+Where:
+
+- **`<io_block>`**  
+  A sequence of digits representing the filesystem’s preferred I/O block size.  
+  This can be matched using `digits(...)`.
+
+- **`<file_type>`**  
+  One or more words describing the file type (e.g., `regular file`, `directory`, `symbolic link`).  
+  This can be matched using `words(...)` or `word_optional_group(...)`, depending on how strictly you want to enforce grouping.
+
+A refined snippet for this field could be:
+
+```
+IO Block: digits(var_io_block)   words(var_file_type)
+```
+
+This separates the numeric block size from the descriptive file type, making the extracted values clearer and more semantically meaningful.
+
+---
 

@@ -15,10 +15,10 @@ By removing the friction of manual template authoring, TextFSM Generator empower
   + Free-Form
     - [IOS `show clock` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Free%E2%80%90Form)
   + Category-Form
-    - Window `nslookup` output
+    - [Linux `stat <file_path>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Category-Form-%E2%80%90-Linux-Stat-Output#refine-snippet)
   + Tabular-Form
-    - Linux `ls` output
-    - Powershell `ls` output
+    - Linux `ls -la` Output
+    - Powershell `ls` Output
 
 ---
 

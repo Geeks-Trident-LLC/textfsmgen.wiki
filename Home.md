@@ -17,7 +17,7 @@ By removing the friction of manual template authoring, TextFSM Generator empower
   + Category-Form
     - [Linux `stat <file_path>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Category-Form-%E2%80%90-Linux-Stat-Output#refine-snippet)
   + Tabular-Form
-    - Linux `ls -la` Output
+    - [Linux `ls -la` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Tabular-Form-%E2%80%90-ls-%E2%80%90la)
     - Powershell `ls` Output
 
 ---

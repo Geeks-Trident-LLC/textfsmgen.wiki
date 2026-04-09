@@ -126,7 +126,7 @@ Column characteristics:
 
 ## First Draft
 
-> Note: Iterative drafts should use **TextFSMGen Application** to generate the snippet, template, and parsed results.
+> **Note**: Iterative drafts should use **TextFSMGen Application** to generate the snippet, template, and parsed results.
 
 1. **Launch the application** using one of the following:
    - `python -m textfsmgen --gui`
@@ -140,15 +140,16 @@ Column characteristics:
    - Under **Tabular Builder Arguments**:
      - Set **Count** to `7`
      - Enable **Use Tabular Translator**
+     - **Has Header Row** is enabled by default; disable it for this output.
      - Set **Headers** to `file_perm, links, uid, gid, file_size, date_time, file_path`
      - Set **Custom Hdrs** to `["-rw-rw-r--", " 2", " vboxuser", " vboxuser", "  170", " Apr  3 17:56", " physical_link.txt"]`
      - Set **Starting From** to `total `
 
 4. **Build**
    - Click **Build**
-   - The generated **snippet** appears in the **user-data** window (top pane).
-   - The generated **TextFSM template** appears in the **output** window (bottom pane).
-   - **Note**: After building, TextFSMGen automatically reset **Use Category Translator** (it becomes unchecked).
+     - The generated **snippet** appears in the **user-data** window (top pane).
+     - The generated **TextFSM template** appears in the **output** window (bottom pane).
+     - **Note**: After building, TextFSMGen automatically reset **Use Tabular Translator** (it becomes unchecked).
 
 5. **View Parse Result**
    - Click **Result** to display the parsed output in the **Output** window.

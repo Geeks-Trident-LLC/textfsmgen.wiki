@@ -139,8 +139,8 @@ Column characteristics:
    - Click **Settings** button to open Configuration dialog
    - Under **Tabular Builder Arguments**:
      - Set **Count** to `7`
-     - Enable **Use Tabular Translator**
-     - **Has Header Row** is enabled by default; disable it for this output.
+     - Ensure **Use Tabular Translator** is **ON** (it is **OFF** by default).
+     - Ensure **Has Header Row** is **OFF** (it is **ON** by default).
      - Set **Headers** to `file_perm, links, uid, gid, file_size, date_time, file_path`
      - Set **Custom Hdrs** to `["-rw-rw-r--", " 2", " vboxuser", " vboxuser", "  170", " Apr  3 17:56", " physical_link.txt"]`
      - Set **Starting From** to `total `

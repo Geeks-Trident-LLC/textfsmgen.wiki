@@ -148,7 +148,7 @@ columns separated by spaces or multi‑spaces
    - Under **Tabular Builder Arguments**:
      - Set **Count** to `4`
      - Enable **Use Tabular Translator**
-     - By default, **Has Header Row** is enabled.  If not, enable it.
+     - Ensure **Has Header Row** is enabled (it is on by default).
      - Set **Starting From** to `Mode `
 
 4. **Build**

@@ -18,7 +18,7 @@ By removing the friction of manual template authoring, TextFSM Generator empower
     - [Linux `stat <file_name>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Linux%E2%80%90Demo:-stat-file_-name-Output)
   + Tabular-Form
     - [Linux `ls -la` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Linux%E2%80%90Demo:-ls-%E2%80%90la)
-    - Powershell `ls` Output
+    - [Powershell `ls` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Powershell%E2%80%90Demo:-ls)
 
 ---
 

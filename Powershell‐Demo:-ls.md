@@ -97,25 +97,25 @@ columns separated by spaces or multi‑spaces
 
 ### Column Characteristics
 
-1. **Column 1 → `drwxrwxr-x`**  
+1. **Column 1 -> `drwxrwxr-x`**  
    - Contains mixed characters (letters, dashes, permission bits).  
-   - → **mixed‑word column**
+   - -> **mixed‑word column**
 
-2. **Column 2 → `4/9/2026  11:25 AM`**  
+2. **Column 2 -> `4/9/2026  11:25 AM`**  
    - Composed of two mixed‑words (`4/9/2026`, `11:25`) and one word (`AM`).  
-   - → **3‑mixed‑word column**
+   - -> **3‑mixed‑word column**
 
-3. **Column 3 → digits (or empty for directory rows)**  
+3. **Column 3 -> digits (or empty for directory rows)**  
    - Numeric when present; otherwise a span of 6–16 spaces for directory entries.  
-   - → **digits column** or **spaces column**
+   - -> **digits column** or **spaces column**
 
-4. **Column 4 → file path (`dummy_dir`, `dummy - other.txt`, `dummy.txt`, …)**  
+4. **Column 4 -> file path (`dummy_dir`, `dummy - other.txt`, `dummy.txt`, …)**  
    - Can be:
      - a word (`dummy_dir`)  
      - a group of word + punct + mixed‑word (`dummy - other.txt`)  
      - a mixed‑word (`dummy.txt`)  
      - or other combinations  
-   - → **optional_non_wss_group column**  
+   - -> **optional_non_wss_group column**  
      - Best choice because it handles word, punct, mixed‑word, or any group of these.
 
 5. **Non‑tabular line**  
@@ -147,8 +147,8 @@ columns separated by spaces or multi‑spaces
    - Click **Settings** button to open Configuration dialog
    - Under **Tabular Builder Arguments**:
      - Set **Count** to `4`
-     - Enable **Use Tabular Translator**
-     - Ensure **Has Header Row** is enabled (it is on by default).
+     - Ensure **Use Tabular Translator** is **ON** (it is **OFF** by default).
+     - Ensure **Has Header Row** is **ON** (it is **ON** by default).
      - Set **Starting From** to `Mode `
 
 4. **Build**

@@ -21,6 +21,60 @@ Change: 2026-03-20 08:09:08.079015512 +0000
 
 ---
 
+## Expected Result
+
+The goal is to generate a **TextFSM template** capable of parsing the output of:
+
+```
+stat <file_path>
+```
+
+The extracted fields should include:
+
+- **file** → `test_data/dummy.txt`  
+- **size** → digits  
+- **blocks** → digits  
+- **io_block** → digits  
+- **file_type** → `regular file`  
+- **device** → `8,2`  
+- **inode** → digits  
+- **links** → digits  
+- **octal_file_permission** (or **octal_fp**) → digits  
+- **symbolic_file_permission** (or **symbolic_fp**) → `-rw-rw-r--`  
+- **uid** → digits  
+- **user_name** → word  
+- **gid** → digits  
+- **group_name** → word  
+- **access** → `2026-03-20 08:07:42.308144243 +0000`  
+- **modify** → `2026-03-20 08:09:08.079015512 +0000`  
+- **change** → `2026-03-20 08:09:08.079015512 +0000`  
+- **birth** → `2026-03-20 08:07:42.308144243 +0000`  
+
+Below is an example of the expected parsed table:
+
+```python
+[{'access': '2026-03-20 08:07:42.308144243 +0000',
+  'birth': '2026-03-20 08:07:42.308144243 +0000',
+  'blocks': '8',
+  'change': '2026-03-20 08:09:08.079015512 +0000',
+  'device': '8,2',
+  'file': 'test_data/dummy.txt',
+  'file_type': 'regular file',
+  'gid': '1000',
+  'group_name': 'vboxuser',
+  'inode': '1051427',
+  'io_block': '4096',
+  'links': '1',
+  'modify': '2026-03-20 08:09:08.079015512 +0000',
+  'octal_fp': '0664',
+  'size': '170',
+  'symbolic_fp': '-rw-rw-r--',
+  'uid': '1000',
+  'user_name': 'vboxuser'}]
+```
+
+---
+
 ## Analyze Raw Data
 
 The **category format** follows this general structure:
@@ -38,7 +92,7 @@ and the total number of (identifier, separator, value) pairs is 3
 
 ## First Draft
 
-> Note: This demo uses **TextFSMGen Application** to generate the snippet, template, and parsed results.
+> **Note**: This demo uses **TextFSMGen Application** to generate the snippet, template, and parsed results.
 
 1. **Launch the application** using one of the following:
    - `python -m textfsmgen --gui`
@@ -52,14 +106,14 @@ and the total number of (identifier, separator, value) pairs is 3
    - Under **Category Builder Arguments**:
      - Set **Separator** to `:`
      - Set **Count** to `3`
-     - Enable **Use Category Translator**
+     - Ensure **Use Category Translator** is ON (it is **OFF** by default).
    - Under **Output Display Option**:
-     - Disable **Tabular**
+     - Turn **Tabular** off (it is **ON** by default)
 4. **Build**
    - Click **Build**
-   - The generated **snippet** appears in the **user-data** window (top pane).
-   - The generated **TextFSM template** appears in the **output** window (bottom pane).
-   - **Note**: After building, TextFSMGen automatically reset **Use Category Translator** (it becomes unchecked).
+     - The generated **snippet** appears in the **user-data** window (top pane).
+     - The generated **TextFSM template** appears in the **output** window (bottom pane).
+     - **Note**: After building, TextFSMGen automatically reset **Use Category Translator** (it becomes unchecked).
 5. **View Parse Result**
    - Click **Result** to display the parsed output in the **Output** window.
 
@@ -308,7 +362,9 @@ This aligns the variable name with the meaning of the field and avoids unnecessa
 
 ---
 
-### Refine Snippet
+### Final Result
+
+#### Snippet
 ```
   File: mixed_word(var_file)
   Size: digits(var_size)wss()Blocks: digits(var_blocks)  IO Block: digits(var_io_block)   words(var_file_type)
@@ -321,7 +377,7 @@ Change: mixed_word_group(var_change)
 
 ```
 
-### Template After Refined
+#### Template
 
 ```
 ################################################################################
@@ -358,9 +414,9 @@ Start
   ^ Birth: ${birth}
 ```
 
-### Parsed Result After Refined
+#### Parsed Result
 
-```
+```python
 [{'access': '2026-03-20 08:07:42.308144243 +0000',
   'birth': '2026-03-20 08:07:42.308144243 +0000',
   'blocks': '8',

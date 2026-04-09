@@ -422,3 +422,61 @@ print(format_result)
 | lrwxrwxrwx |   1   | vboxuser | vboxuser |         9 | Apr  3 18:01 | symbolic_link_dummy.txt -> dummy.txt |
 +------------+-------+----------+----------+-----------+--------------+--------------------------------------+
 ```
+
+### Complete Code Snippet
+
+```python
+from textfsmgen.core.template import TabularTemplateBuilder
+from textfsm import TextFSM
+from io import StringIO
+from pprint import pprint
+from textfsmgen.libs.utils import get_data_as_tabular
+
+# Sample Linux `ls` output
+
+test_data = """total 16
+drwxrwxr-x 2 vboxuser vboxuser 4096 Apr  3 18:03 .
+drwxrwxr-x 7 vboxuser vboxuser 4096 Mar 20 08:07 ..
+-rw-rw-r-- 2 vboxuser vboxuser  170 Apr  3 17:56 dummy.txt
+-rw-rw-r-- 2 vboxuser vboxuser  170 Apr  3 17:56 physical_link.txt
+lrwxrwxrwx 1 vboxuser vboxuser    9 Apr  3 18:01 symbolic_link_dummy.txt -> dummy.txt"""
+
+user_data = test_data
+
+# Build a TextFSM template from tabular data
+
+builder = TabularTemplateBuilder(
+	user_data=user_data,
+	column_count=7,
+	headers="file_perm, links, uid, gid, file_size, date_time, file_path",
+	custom_header_text='["-rw-rw-r--", " 2", " vboxuser", " vboxuser", "  170", " Apr  3 17:56", " physical_link.txt"]',
+	starting_from="total ",
+	replacing_rules='["word(var_uid)  word(var_gid)", "word(var_uid, or_digits)  word(var_gid, or_digits)"]',
+)
+
+# Print generated snippet
+
+print(builder.snippet)
+
+# Print generated TextFSM template
+
+print(builder.template)
+
+
+# Parse the data using the generated template
+
+stream = StringIO(builder.template)
+parser = TextFSM(stream)
+rows = parser.ParseTextToDicts(test_data)
+
+
+# Parsed output as list of dictionaries
+
+pprint(rows)
+
+# Parsed output in tabular text format
+
+formatted_result = get_data_as_tabular(rows)
+print(format_result)
+
+```

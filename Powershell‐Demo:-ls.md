@@ -83,47 +83,58 @@ Where:
 - **spaces-or-separator**  
   Typically one or more spaces, but may include punctuation depending on the format.
 
+
 ---
 
 ### Analysis for This Specific Output
 
 ```
-non-tabular-lines
+non‑tabular‑line(s)
 header line
 header separator
-columns separated by spaces or multi-spaces
+columns separated by spaces or multi‑spaces
 ```
 
-Column characteristics:
+### Column Characteristics
 
-1. **Column 1** -> `drwxrwxr-x`  
-   - Mixed characters (letters, dashes, permission bits).  
-   - -> **mixed‑word column**
+1. **Column 1 → `drwxrwxr-x`**  
+   - Contains mixed characters (letters, dashes, permission bits).  
+   - → **mixed‑word column**
 
-2. **Column 2** -> `4/9/2026  11:25 AM`  
-   - Mixing of two mixed-words (i.e., `4/9/2026` and `11:25`) and one word (i.e., `AM`).  
-   - -> **3-mixed-word column**
+2. **Column 2 → `4/9/2026  11:25 AM`**  
+   - Composed of two mixed‑words (`4/9/2026`, `11:25`) and one word (`AM`).  
+   - → **3‑mixed‑word column**
 
-3. **Column 3** -> digits (but can be empty text when it is case of directory line)  
-   - -> **digits column** or spaces column spanning from 6-16 spaces.
+3. **Column 3 → digits (or empty for directory rows)**  
+   - Numeric when present; otherwise a span of 6–16 spaces for directory entries.  
+   - → **digits column** or **spaces column**
 
-4. **Column 4** -> `dummy_dir`
-   - file path can be
-     + `dummy_dir` is a word
-     + `dummy - other.txt` is a group of (word, punct, and mixed-word)
-     + `dummy.txt` is a mixed-word
-     + ....
-   - -> **optional_non_wss_group column** is a best because it can parse punct, word, mixed-word, or a group of (word, puncts, and mixed-word)
+4. **Column 4 → file path (`dummy_dir`, `dummy - other.txt`, `dummy.txt`, …)**  
+   - Can be:
+     - a word (`dummy_dir`)  
+     - a group of word + punct + mixed‑word (`dummy - other.txt`)  
+     - a mixed‑word (`dummy.txt`)  
+     - or other combinations  
+   - → **optional_non_wss_group column**  
+     - Best choice because it handles word, punct, mixed‑word, or any group of these.
 
-5. **non-tabular-line**
-   - The line starting with marks the beginning of the section and should be treated as a non‑tabular line so that the TextFSM template does not attempt to parse it as table data.
-   - `Directory: C:\Users\tester\workspace\dummy_test` line needs to exclude.
-   - `Mode                 LastWriteTime         Length Name` line is good line to begin of tabular text.  It will need to start from here.
+5. **Non‑tabular line**  
+   - Lines marking the beginning of the section must be excluded so the TextFSM template does not treat them as table rows.  
+   - Example to exclude:  
+     ```
+     Directory: C:\Users\tester\workspace\dummy_test
+     ```  
+   - The first valid tabular line begins at:  
+     ```
+     Mode                 LastWriteTime         Length Name
+     ```
+
+---
 
 
 ## First Draft
 
-> Note: Iterative drafts should use **TextFSMGen Application** to generate the snippet, template, and parsed results.
+> **Note**: Iterative drafts should use **TextFSMGen Application** to generate the snippet, template, and parsed results.
 
 1. **Launch the application** using one of the following:
    - `python -m textfsmgen --gui`
@@ -144,7 +155,7 @@ Column characteristics:
    - Click **Build**
      - The generated **snippet** appears in the **user-data** window (top pane).
      - The generated **TextFSM template** appears in the **output** window (bottom pane).
-     - **Note**: After building, TextFSMGen automatically reset **Use Category Translator** (it becomes unchecked).
+     - **Note**: After building, TextFSMGen automatically reset **Use Tabular Translator** (it becomes unchecked).
 
 5. **View Parse Result**
    - Click **Result** to display the parsed output in the **Output** window.

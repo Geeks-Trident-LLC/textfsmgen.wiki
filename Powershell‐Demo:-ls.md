@@ -436,3 +436,67 @@ print(format_result)
 | -a---l | 4/9/2026  11:16 AM |   0    | soft_link_dummy.txt |
 +--------+--------------------+--------+---------------------+
 ```
+
+### Complete Code Snippet
+
+```python
+from textfsmgen.core.template import TabularTemplateBuilder
+from textfsm import TextFSM
+from io import StringIO
+from pprint import pprint
+from textfsmgen.libs.utils import get_data_as_tabular
+
+# Sample PowerShell `ls` output
+
+test_data = """
+
+
+    Directory: C:\\Users\\tester\\workspace\\dummy_test
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----          4/9/2026  11:25 AM                dummy_dir
+-a----          4/9/2026  11:26 AM              7 dummy - other.txt
+-a----          4/9/2026  11:11 AM              3 dummy.txt
+-a----          4/9/2026  11:11 AM              3 hard_link_dummy.txt
+-a---l          4/9/2026  11:16 AM              0 soft_link_dummy.txt
+"""
+
+user_data = test_data
+
+# Build a TextFSM template from tabular data
+
+builder = TabularTemplateBuilder(
+	user_data=user_data,
+	column_count=4,
+	starting_from="Mode ",
+	replacing_rules="fallback(var_name, optional_non_wss_group",
+)
+
+# Print generated snippet
+
+print(builder.snippet)
+
+# Print generated TextFSM template
+
+print(builder.template)
+
+
+# Parse the data using the generated template
+
+stream = StringIO(builder.template)
+parser = TextFSM(stream)
+rows = parser.ParseTextToDicts(test_data)
+
+
+# Parsed output as list of dictionaries
+
+pprint(rows)
+
+# Parsed output in tabular text format
+
+formatted_result = get_data_as_tabular(rows)
+print(format_result)
+
+```

@@ -15,7 +15,7 @@ By removing the friction of manual template authoring, TextFSM Generator empower
   + Free-Form
     - [IOS `show clock` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Free%E2%80%90Form)
   + Category-Form
-    - [Linux `stat <file_path>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Category-Form-%E2%80%90-Linux-Stat-Output#refine-snippet)
+    - [Linux `stat <file_name>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Linux%E2%80%90Demo:-stat-file_-name-Output)
   + Tabular-Form
     - [Linux `ls -la` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Linux%E2%80%90Demo:-ls-%E2%80%90la)
     - Powershell `ls` Output

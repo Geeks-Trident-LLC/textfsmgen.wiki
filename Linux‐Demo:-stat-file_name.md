@@ -39,8 +39,8 @@ The extracted fields should include:
 - **device** → `8,2`  
 - **inode** → digits  
 - **links** → digits  
-- **octal_file_permission** (or **octal_fp**) → digits  
-- **symbolic_file_permission** (or **symbolic_fp**) → `-rw-rw-r--`  
+- **octal_file_permission** → digits  
+- **symbolic_file_permission** → `-rw-rw-r--`  
 - **uid** → digits  
 - **user_name** → word  
 - **gid** → digits  
@@ -66,9 +66,9 @@ Below is an example of the expected parsed table:
   'io_block': '4096',
   'links': '1',
   'modify': '2026-03-20 08:09:08.079015512 +0000',
-  'octal_fp': '0664',
+  'octal_file_permission': '0664',
   'size': '170',
-  'symbolic_fp': '-rw-rw-r--',
+  'symbolic_file_permission': '-rw-rw-r--',
   'uid': '1000',
   'user_name': 'vboxuser'}]
 ```
@@ -235,7 +235,7 @@ Parsed Result =====> 'access': '(0664/-rw-rw-r--)',
 The file‑permission field follows a predictable structure:
 
 ```
-Access: (<octal_file_permission>/<symbolic_file_permission>)
+Access: (<octal_file_permission>/<var_symbolic_file_permission>)
 ```
 
 Where:
@@ -245,18 +245,12 @@ Where:
   This can be matched using `digits(...)` or `4digit(...)`.
 
 - **`<symbolic_file_permission>`**  
-  A sequence composed of letters and punctuation (e.g., `rw-rw-r--`).  
-  The `letter_punct` / `lp` family matches a single letter or punctuation mark.  
-  Therefore, patterns such as  
-  `some_letter_punct(...)`, `some_lp(...)`,  
-  `10_to_12_letter_punct(...)`, `10_to_12_lp(...)`,  
-  `10_12_letter_punct(...)`, or `10_12_lp(...)`  
-  are appropriate depending on the desired strictness.
+  A sequence composed of letters and punctuation (e.g., `rw-rw-r--`). 
 
 A refined snippet for this field could be:
 
 ```
-Access: (digits(var_octal_fp)/some_lp(var_symbolic_fp))
+Access: (digits(var_octal_file_permission)/mixed_word(var_symbolic_file_permission))
 ```
 
 This version separates the octal and symbolic components, making the extracted values clearer and more semantically meaningful.
@@ -362,6 +356,17 @@ This aligns the variable name with the meaning of the field and avoids unnecessa
 
 ---
 
+Under **Tabular Builder Arguments** in *Config Settings*:
+
+- Enable **Use Tabular Translator**  
+- Set **Replacing** to:
+
+```
+[["mixed_word(var_access)", "(digits(var_octal_file_permission)/mixed_word(var_symbolic_file_permission))"], ["non_wss_group(var_uid)", "(optional_spaces()digits(var_uid)/word(var_user_name))"], ["non_wss_group(var_gid)", "(optional_spaces()digits(var_gid)/word(var_group_name))"], ["mixed_word_group(var_io_block)", "digits(var_io_block)   words(var_file_type)"], ["mixed_word_group(var_access_1)", "mixed_word_group(var_access)"]]
+```
+
+---
+
 ### Final Result
 
 #### Snippet
@@ -369,7 +374,7 @@ This aligns the variable name with the meaning of the field and avoids unnecessa
   File: mixed_word(var_file)
   Size: digits(var_size)wss()Blocks: digits(var_blocks)  IO Block: digits(var_io_block)   words(var_file_type)
 Device: mixed_word(var_device)wss()Inode: digits(var_inode)  Links: digits(var_links)
-Access: (digits(var_octal_fp)/some_lp(var_symbolic_fp))  Uid: (optional_spaces()digits(var_uid)/word(var_user_name))  Gid: (optional_spaces()digits(var_gid)/word(var_group_name))
+Access: (digits(var_octal_file_permission)/some_lp(var_symbolic_file_permission))  Uid: (optional_spaces()digits(var_uid)/word(var_user_name))  Gid: (optional_spaces()digits(var_gid)/word(var_group_name))
 Access: mixed_word_group(var_access)
 Modify: mixed_word_group(var_modify)
 Change: mixed_word_group(var_change)
@@ -392,8 +397,8 @@ Value file_type ([a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*(\s+[a-zA-Z0-9_]*[a-zA-Z][a-z
 Value device ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)
 Value inode (\d+)
 Value links (\d+)
-Value octal_fp (\d+)
-Value symbolic_fp ([a-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]+)
+Value octal_file_permission (\d+)
+Value symbolic_file_permission ([a-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]+)
 Value uid (\d+)
 Value user_name ([a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*)
 Value gid (\d+)
@@ -407,7 +412,7 @@ Start
   ^ +File: ${file}
   ^ +Size: ${size}\s+Blocks: ${blocks} +IO Block: ${io_block} +${file_type}
   ^Device: ${device}\s+Inode: ${inode} +Links: ${links}
-  ^Access: \(${octal_fp}/${symbolic_fp}\) +Uid: \( *${uid}/${user_name}\) +Gid: \( *${gid}/${group_name}\)
+  ^Access: \(${octal_file_permission}/${symbolic_file_permission}\) +Uid: \( *${uid}/${user_name}\) +Gid: \( *${gid}/${group_name}\)
   ^Access: ${access}
   ^Modify: ${modify}
   ^Change: ${change}
@@ -430,9 +435,208 @@ Start
   'io_block': '4096',
   'links': '1',
   'modify': '2026-03-20 08:09:08.079015512 +0000',
-  'octal_fp': '0664',
+  'octal_file_permission': '0664',
   'size': '170',
-  'symbolic_fp': '-rw-rw-r--',
+  'symbolic_file_permission': '-rw-rw-r--',
   'uid': '1000',
   'user_name': 'vboxuser'}]
+```
+
+---
+
+## API
+
+### Python Code
+```python
+from textfsmgen.core.template import CategoryTemplateBuilder
+from textfsm import TextFSM
+from io import StringIO
+from pprint import pprint
+
+# Sample Linux `stat <file_name>` output
+
+test_data = """  File: test_data/dummy.txt
+  Size: 170        Blocks: 8          IO Block: 4096   regular file
+Device: 8,2        Inode: 1051427     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/vboxuser)   Gid: ( 1000/vboxuser)
+Access: 2026-03-20 08:07:42.308144243 +0000
+Modify: 2026-03-20 08:09:08.079015512 +0000
+Change: 2026-03-20 08:09:08.079015512 +0000
+ Birth: 2026-03-20 08:07:42.308144243 +0000
+"""
+
+user_data = test_data
+
+# Build a TextFSM template from tabular data
+
+replacing_rules = (
+	'['
+	'["mixed_word(var_access)", "(digits(var_octal_file_permission)/mixed_word(var_symbolic_file_permission))"], '
+	'["non_wss_group(var_uid)", "(optional_spaces()digits(var_uid)/word(var_user_name))"], '
+	'["non_wss_group(var_gid)", "(optional_spaces()digits(var_gid)/word(var_group_name))"],'
+	'["mixed_word_group(var_io_block)", "digits(var_io_block)   words(var_file_type)"], '
+	'["mixed_word_group(var_access_1)", "mixed_word_group(var_access)"]'
+	']'
+)
+
+builder = CategoryTemplateBuilder(
+	user_data=user_data,
+	count=3,
+	separator=":",
+	replacing_rules=replacing_rules,
+)
+```
+
+### Snippet
+```python
+print(builder.snippet)
+```
+
+```
+  File: mixed_word(var_file)
+  Size: digits(var_size)  Blocks: digits(var_blocks)  IO Block: digits(var_io_block)   words(var_file_type)
+Device: mixed_word(var_device)  Inode: digits(var_inode)  Links: digits(var_links)
+Access: (digits(var_octal_file_permission)/mixed_word(var_symbolic_file_permission))  Uid: (optional_spaces()digits(var_uid)/word(var_user_name))  Gid: (optional_spaces()digits(var_gid)/word(var_group_name))
+Access: mixed_word_group(var_access)
+Modify: mixed_word_group(var_modify)
+Change: mixed_word_group(var_change)
+ Birth: mixed_word_group(var_birth)
+```
+
+### TextFSM Template
+```python
+print(builder.template)
+```
+
+```
+################################################################################
+# Template is generated by TextFSMGen CE
+# Created date: 2026-04-09
+################################################################################
+Value file ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)
+Value size (\d+)
+Value blocks (\d+)
+Value io_block (\d+)
+Value file_type ([a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*(\s+[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*)*)
+Value device ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)
+Value inode (\d+)
+Value links (\d+)
+Value octal_file_permission (\d+)
+Value symbolic_file_permission ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)
+Value uid (\d+)
+Value user_name ([a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*)
+Value gid (\d+)
+Value group_name ([a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*)
+Value access ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*(\s+[\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)+)
+Value modify ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*(\s+[\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)+)
+Value change ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*(\s+[\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)+)
+Value birth ([\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*(\s+[\x21-\x7e]*[a-zA-Z0-9][\x21-\x7e]*)+)
+
+Start
+  ^ +File: ${file}
+  ^ +Size: ${size} +Blocks: ${blocks} +IO Block: ${io_block} +${file_type}
+  ^Device: ${device} +Inode: ${inode} +Links: ${links}
+  ^Access: \(${octal_file_permission}/${symbolic_file_permission}\) +Uid: \( *${uid}/${user_name}\) +Gid: \( *${gid}/${group_name}\)
+  ^Access: ${access}
+  ^Modify: ${modify}
+  ^Change: ${change}
+  ^ Birth: ${birth}
+```
+
+### Parse Result
+
+```python
+stream = StringIO(builder.template)
+parser = TextFSM(stream)
+rows = parser.ParseTextToDicts(test_data)
+```
+
+#### `pprint` Output
+```python
+pprint(rows)
+```
+
+```python
+[{'access': '2026-03-20 08:07:42.308144243 +0000',
+  'birth': '2026-03-20 08:07:42.308144243 +0000',
+  'blocks': '8',
+  'change': '2026-03-20 08:09:08.079015512 +0000',
+  'device': '8,2',
+  'file': 'test_data/dummy.txt',
+  'file_type': 'regular file',
+  'gid': '1000',
+  'group_name': 'vboxuser',
+  'inode': '1051427',
+  'io_block': '4096',
+  'links': '1',
+  'modify': '2026-03-20 08:09:08.079015512 +0000',
+  'octal_file_permission': '0664',
+  'size': '170',
+  'symbolic_file_permission': '-rw-rw-r--',
+  'uid': '1000',
+  'user_name': 'vboxuser'}]
+```
+
+
+### Complete Code Snippet
+
+```python
+from textfsmgen.core.template import CategoryTemplateBuilder
+from textfsm import TextFSM
+from io import StringIO
+from pprint import pprint
+
+# Sample Linux `stat <file_name>` output
+
+test_data = """  File: test_data/dummy.txt
+  Size: 170        Blocks: 8          IO Block: 4096   regular file
+Device: 8,2        Inode: 1051427     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/vboxuser)   Gid: ( 1000/vboxuser)
+Access: 2026-03-20 08:07:42.308144243 +0000
+Modify: 2026-03-20 08:09:08.079015512 +0000
+Change: 2026-03-20 08:09:08.079015512 +0000
+ Birth: 2026-03-20 08:07:42.308144243 +0000
+"""
+
+user_data = test_data
+
+# Build a TextFSM template from tabular data
+
+replacing_rules = (
+	'['
+	'["mixed_word(var_access)", "(digits(var_octal_file_permission)/mixed_word(var_symbolic_file_permission))"], '
+	'["non_wss_group(var_uid)", "(optional_spaces()digits(var_uid)/word(var_user_name))"], '
+	'["non_wss_group(var_gid)", "(optional_spaces()digits(var_gid)/word(var_group_name))"],'
+	'["mixed_word_group(var_io_block)", "digits(var_io_block)   words(var_file_type)"], '
+	'["mixed_word_group(var_access_1)", "mixed_word_group(var_access)"]'
+	']'
+)
+
+builder = CategoryTemplateBuilder(
+	user_data=user_data,
+	count=3,
+	separator=":",
+	replacing_rules=replacing_rules,
+)
+
+# Print generated snippet
+
+print(builder.snippet)
+
+# Print generated TextFSM template
+
+print(builder.template)
+
+
+# Parse the data using the generated template
+
+stream = StringIO(builder.template)
+parser = TextFSM(stream)
+rows = parser.ParseTextToDicts(test_data)
+
+
+# Parsed output as list of dictionaries
+
+pprint(rows)
+
 ```

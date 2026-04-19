@@ -24,18 +24,9 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 
 ## 📘 How‑To Guide
 
-- [Using Snippet Translator](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/How-To-Use-Snippet-Translator)
+- [Using Snippet Translator](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/How-To-Use-Snippet-Translator) + [Walk Through Demo](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Walk-Through-Demo-%E2%80%90-Snippet-Translator)
 
 
-
-## 🚀 Basic Usage
-
-- **Using TextFSMGen via Console (CLI)**  
-  Step‑by‑step workflow for creating a user snippet, generating a TextFSM template from that snippet, running verification, and producing pytest, unittest, or standalone Python test scripts.
-
-- **Using TextFSMGen via GUI**  
-  Learn how to launch the graphical interface, load input files, build a user snippet, and generate a TextFSM template.  
-  Also covers creating test scripts, including **pytest**, **unittest**, and standalone Python test scripts.
 
 ---
 

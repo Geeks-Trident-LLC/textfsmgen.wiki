@@ -1,8 +1,6 @@
 ## ✨ Introduction
 
-The **TextFSM Generator** is a Python library that streamlines and standardizes the creation of TextFSM templates. Instead of hand‑crafting complex parsing rules, developers can generate templates automatically from clear, English‑readable snippets. The workflow feels similar to writing AI‑style prompts—intuitive, reusable, and easy to share across teams.
-
-By removing the friction of manual template authoring, TextFSM Generator empowers developers, testers, engineers, QA professionals, and other collaborators to work with greater speed and consistency. It enhances team productivity, improves template quality, and supports more efficient development and testing workflows.
+TextFSM Generator is a low‑code, no‑code tool and Python library that builds TextFSM templates from simple, English‑readable snippets. It eliminates manual rule‑writing, streamlines parsing workflows, and enables developers, testers, and citizen developers to create consistent, reusable automation patterns with far less effort. By simplifying template creation and validation, it helps teams move faster while maintaining clarity and reliability in their text‑processing logic.
 
 ---
 

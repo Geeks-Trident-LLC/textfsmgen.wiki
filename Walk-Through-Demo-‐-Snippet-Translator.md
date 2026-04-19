@@ -171,3 +171,56 @@ Produces:
 pattern = r"(?P<v0>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<v1>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<v2>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
 ```
 
+---
+### Verify
+
+Click **Generate* to produce the Python verification code 
+
+#### Python Code
+```python
+
+########################################################################
+# Raw Data: 'result = -3.1/-4.5'
+# Sample  : 'result = -3.1/-4.5'
+# Snippet : 'word(var_v0) = mixed_number(var_v1)/mixed_number(var_v2)'
+# Pattern : r"(?P<v0>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<v1>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<v2>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+########################################################################
+
+import re
+from textfsmgen.core.patterns import LinePattern
+from textfsmgen.libs.text import get_list_of_lines
+
+
+# When raw data consists entirely of whitespace, group_flag is always True
+group_flag = False
+
+raw_data = "result = -3.1/-4.5"
+
+# When group_flag is False, only the first non-empty line is used
+if not group_flag:
+    lines = [line for line in get_list_of_lines(raw_data) if line.strip()]
+    assert lines, "No non-empty lines found in raw_data"
+    samples = lines[0:1]
+else:
+    samples = get_list_of_lines(raw_data)
+
+pattern = r"(?P<v0>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<v1>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<v2>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+
+# Run pattern against each test data line
+
+for sample in samples:
+    match = re.fullmatch(pattern, sample)
+    assert match is not None, f"Pattern failed on: {repr(sample)}"
+    print(match.groupdict() or match)
+
+```
+
+#### Result
+
+```
+{'v0': 'result', 'v1': '-3.1', 'v2': '-4.5'}
+```
+
+Values are correctly parsed and extracted.
+
+---

@@ -22,13 +22,13 @@ The parsed output should look like this:
 
 ```python
 # when sample is "result = 3/4"
-{'name': 'result', 'divident': '3', 'divisor': '4'}
+{'name': 'result', 'dividend': '3', 'divisor': '4'}
 
 # when sample is "result = 3.1/4.5"
-{'name': 'result', 'divident': '3.1', 'divisor': '4.5'}
+{'name': 'result', 'dividend': '3.1', 'divisor': '4.5'}
 
 # when sample is "result = -3.1/-4.5"
-{'name': 'result', 'divident': '-3.1', 'divisor': '-4.5'}
+{'name': 'result', 'dividend': '-3.1', 'divisor': '-4.5'}
 ```
 
 ---
@@ -232,7 +232,7 @@ Since the snippet correctly parsed and extracted the expected values, the next s
 Replace:
 
 - `v0` -> `name`
-- `v1` -> `divident`
+- `v1` -> `dividend`
 - `v2` -> `divisor`
 
 Click **Iterate** to produce the updated verification code:
@@ -241,8 +241,8 @@ Click **Iterate** to produce the updated verification code:
 ########################################################################
 # Raw Data: 'result = -3.1/-4.5'
 # Sample  : 'result = -3.1/-4.5'
-# Snippet : 'word(var_name) = mixed_number(var_divident)/mixed_number(var_divisor)'
-# Pattern : r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<divident>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+# Snippet : 'word(var_name) = mixed_number(var_dividend)/mixed_number(var_divisor)'
+# Pattern : r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<dividend>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
 ########################################################################
 
 import re
@@ -263,7 +263,7 @@ if not group_flag:
 else:
     samples = get_list_of_lines(raw_data)
 
-pattern = r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<divident>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+pattern = r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<dividend>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
 
 # Run pattern against each test data line
 
@@ -277,7 +277,7 @@ for sample in samples:
 **Result**
 
 ```python
-{'name': 'result', 'divident': '-3.1', 'divisor': '-4.5'}
+{'name': 'result', 'dividend': '-3.1', 'divisor': '-4.5'}
 ```
 
 The updated variable names are correctly applied and extracted.
@@ -289,13 +289,13 @@ The updated variable names are correctly applied and extracted.
 The following snippet:
 
 ```
-word(var_name) = mixed_number(var_divident)/mixed_number(var_divisor)
+word(var_name) = mixed_number(var_dividend)/mixed_number(var_divisor)
 ```
 
 produces this Python regex pattern:
 
 ```
-pattern = r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<divident>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+pattern = r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<dividend>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
 ```
 
 Using the input:
@@ -306,5 +306,5 @@ result = -3.1/-4.5
 The extracted values are:
 
 ```python
-{'name': 'result', 'divident': '-3.1', 'divisor': '-4.5'}
+{'name': 'result', 'dividend': '-3.1', 'divisor': '-4.5'}
 ```

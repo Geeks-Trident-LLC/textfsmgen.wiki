@@ -22,6 +22,12 @@ By removing the friction of manual template authoring, TextFSM Generator empower
 
 ---
 
+## 📘 How‑To Guide
+
+- [Using Snippet Translator](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/How-To-Use-Snippet-Translator)
+
+
+
 ## 🚀 Basic Usage
 
 - **Using TextFSMGen via Console (CLI)**  

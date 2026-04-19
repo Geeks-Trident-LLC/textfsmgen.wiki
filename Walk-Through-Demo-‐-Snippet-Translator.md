@@ -224,3 +224,87 @@ for sample in samples:
 Values are correctly parsed and extracted.
 
 ---
+
+## **Iterate**
+
+Since the snippet correctly parsed and extracted the expected values, the next step is to update the variable names accordingly.
+
+Replace:
+
+- `v0` -> `name`
+- `v1` -> `divident`
+- `v2` -> `divisor`
+
+Click **Iterate** to produce the updated verification code:
+
+```python
+########################################################################
+# Raw Data: 'result = -3.1/-4.5'
+# Sample  : 'result = -3.1/-4.5'
+# Snippet : 'word(var_name) = mixed_number(var_divident)/mixed_number(var_divisor)'
+# Pattern : r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<divident>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+########################################################################
+
+import re
+from textfsmgen.core.patterns import LinePattern
+from textfsmgen.libs.text import get_list_of_lines
+
+
+# When raw data consists entirely of whitespace, group_flag is always True
+group_flag = False
+
+raw_data = "result = -3.1/-4.5"
+
+# When group_flag is False, only the first non-empty line is used
+if not group_flag:
+    lines = [line for line in get_list_of_lines(raw_data) if line.strip()]
+    assert lines, "No non-empty lines found in raw_data"
+    samples = lines[0:1]
+else:
+    samples = get_list_of_lines(raw_data)
+
+pattern = r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<divident>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+
+# Run pattern against each test data line
+
+for sample in samples:
+    match = re.fullmatch(pattern, sample)
+    assert match is not None, f"Pattern failed on: {repr(sample)}"
+    print(match.groupdict() or match)
+
+```
+
+**Result**
+
+```python
+{'name': 'result', 'divident': '-3.1', 'divisor': '-4.5'}
+```
+
+The updated variable names are correctly applied and extracted.
+
+---
+
+## Summary
+
+The following snippet:
+
+```
+word(var_name) = mixed_number(var_divident)/mixed_number(var_divisor)
+```
+
+produces this Python regex pattern:
+
+```
+pattern = r"(?P<name>[a-zA-Z0-9_]*[a-zA-Z][a-zA-Z0-9_]*) = (?P<divident>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)/(?P<divisor>[+\(\[\$-]?(\d+([,:/-]\d+)*)?[.]?\d+[\]\)%a-zA-Z]*)"
+```
+
+Using the input:
+```
+result = -3.1/-4.5
+```
+
+The extracted values are:
+
+```python
+{'name': 'result', 'divident': '-3.1', 'divisor': '-4.5'}
+```

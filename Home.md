@@ -15,7 +15,7 @@ TextFSM Generator is a low‑code, no‑code tool and Python library that builds
   + Category-Form
     - [Linux `stat <file_name>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Linux-File-Status-Info)
   + Tabular-Form
-    - [Linux `ls -la` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Linux%E2%80%90Demo:-ls-%E2%80%90la)
+    - [Linux `ls -la` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Linux-List-All-File-in-Long-Format)
     - [Powershell `ls` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Powershell%E2%80%90Demo:-ls)
 
 ---

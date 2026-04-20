@@ -11,7 +11,7 @@ TextFSM Generator is a low‑code, no‑code tool and Python library that builds
 - **[Comparing TextFSM and TextFSMGen](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Comparing-TextFSM-and-TextFSMGen)**
 - **Walk-Through Demo**
   + Free-Form
-    - [IOS `show clock` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/IOS%E2%80%90Demo:-show-clock)
+    - [IOS `show clock` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-IOS-show-clock)
   + Category-Form
     - [Linux `stat <file_name>` Output](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Linux%E2%80%90Demo:-stat-file_name)
   + Tabular-Form

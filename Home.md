@@ -6,7 +6,7 @@ TextFSM Generator is a low‑code, no‑code tool and Python library that builds
 
 ## 🔎 Explore
 
-- **[High-Level Overview](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/High%E2%80%90Level-Overview)**  
+- **[High-Level Overview](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/High-Level-Overview)**  
 - **The Motivation Behind TextFSMGen**
 - **[Comparing TextFSM and TextFSMGen](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Comparing-TextFSM-and-TextFSMGen)**
 - **Walk-Through Demo**

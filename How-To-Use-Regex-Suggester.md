@@ -1,5 +1,5 @@
 
-The **Snippet Translator Tool** helps users quickly generate a TextFSMGen snippet and optional Python verification code. It provides an iterative workflow for translating raw text, refining the snippet, and validating the parsing logic.
+The **Regex Suggester Tool** helps users quickly generate a TextFSMGen snippet and optional Python verification code. It provides an iterative workflow for translating raw text, refining the snippet, and validating the parsing logic.
 
 ---
 

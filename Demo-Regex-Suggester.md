@@ -35,7 +35,7 @@ The parsed output should look like this:
 
 ## **Translate**
 
-The current Snippet Translator settings (also the default settings) are:
+The current Regex Suggester settings (also the default settings) are:
 
 - **Variable:** ON  
 - **Surrounding Notation:** OFF  

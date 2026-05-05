@@ -22,7 +22,7 @@ TextFSM Generator is a low‑code, no‑code tool and Python library that builds
 
 ## 📘 How‑To Guide
 
-- [Using Snippet Translator](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Regex-Suggester) + [Walk Through Demo](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Regex-Suggester)
+- [Using Regex Suggester](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Regex-Suggester) + [Walk Through Demo](https://github.com/Geeks-Trident-LLC/textfsmgen/wiki/Demo-Regex-Suggester)
 
 
 
